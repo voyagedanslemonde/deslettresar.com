@@ -1,0 +1,1562 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رحلة في عالم الحروف</title>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+            min-height: 100vh;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease;
+            padding: 10px;
+        }
+
+        .header h1 {
+            font-size: clamp(28px, 6vw, 48px);
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+
+        .header p {
+            font-size: clamp(14px, 3vw, 20px);
+            opacity: 0.9;
+            margin: 8px 0;
+        }
+
+        .main-menu {
+            background: white;
+            border-radius: 15px;
+            padding: clamp(20px, 4vw, 40px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 12px;
+            padding: 15px 10px;
+            color: white;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: clamp(24px, 5vw, 36px);
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .stat-label {
+            font-size: clamp(11px, 2vw, 14px);
+            opacity: 0.9;
+        }
+
+        .start-button {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: clamp(15px, 3vw, 20px) clamp(40px, 8vw, 60px);
+            font-size: clamp(20px, 4vw, 28px);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-weight: bold;
+            min-height: 48px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .start-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(245, 87, 108, 0.4);
+        }
+
+        .start-button:active {
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 768px) {
+            .start-button:hover {
+                transform: none;
+            }
+        }
+
+        .letters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .letters-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 20px;
+            }
+        }
+
+        .letter-card {
+            background: white;
+            border-radius: 12px;
+            padding: clamp(12px, 3vw, 20px);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .letter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .letter-card:hover {
+                transform: translateY(-2px);
+            }
+        }
+
+        .letter-card.completed {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .letter-text {
+            font-size: clamp(36px, 8vw, 48px);
+            font-weight: bold;
+            color: #667eea;
+            margin: 8px 0;
+        }
+
+        .letter-name {
+            font-size: clamp(14px, 3vw, 18px);
+            color: #666;
+            margin: 4px 0;
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: clamp(16px, 3.5vw, 20px);
+            margin-top: 8px;
+        }
+
+        .activity-screen {
+            background: white;
+            border-radius: 15px;
+            padding: clamp(20px, 4vw, 40px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .activity-header {
+            text-align: center;
+            margin-bottom: clamp(20px, 4vw, 30px);
+            position: relative;
+            padding: 0 60px;
+        }
+
+        @media (max-width: 480px) {
+            .activity-header {
+                padding: 0 50px;
+            }
+        }
+
+        .activity-header h2 {
+            font-size: clamp(20px, 5vw, 36px);
+            color: #667eea;
+            margin: 10px 0;
+            line-height: 1.3;
+        }
+
+        .back-button {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #e0e0e0;
+            border: none;
+            padding: clamp(8px, 2vw, 10px) clamp(12px, 3vw, 20px);
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: clamp(13px, 2.5vw, 16px);
+            transition: all 0.3s ease;
+            min-height: 40px;
+            white-space: nowrap;
+        }
+
+        .back-button:hover {
+            background: #d0d0d0;
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .back-button:hover {
+                transform: translateY(-50%);
+            }
+        }
+
+        .letter-display {
+            font-size: clamp(70px, 15vw, 120px);
+            color: #764ba2;
+            text-align: center;
+            margin: clamp(15px, 4vw, 30px) 0;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+            animation: bounce 1s ease infinite;
+        }
+
+        .activity-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        @media (min-width: 768px) {
+            .activity-options {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+            }
+        }
+
+        .option-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: clamp(20px, 4vw, 30px);
+            font-size: clamp(28px, 6vw, 36px);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .option-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .option-card:hover {
+                transform: scale(1.02);
+            }
+        }
+
+        .option-card.correct {
+            background: linear-gradient(135deg, #4caf50 0%, #8bc34a 100%);
+            animation: correctPulse 0.6s ease;
+        }
+
+        .option-card.wrong {
+            background: linear-gradient(135deg, #f44336 0%, #e91e63 100%);
+            animation: wrongShake 0.6s ease;
+        }
+
+        .feedback {
+            text-align: center;
+            font-size: clamp(20px, 4vw, 28px);
+            font-weight: bold;
+            margin: 15px 0;
+            min-height: clamp(30px, 6vw, 40px);
+            line-height: 1.4;
+        }
+
+        .feedback.success {
+            color: #4caf50;
+        }
+
+        .feedback.error {
+            color: #f44336;
+        }
+
+        .next-button {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: clamp(12px, 2.5vw, 15px) clamp(30px, 6vw, 40px);
+            font-size: clamp(18px, 3.5vw, 22px);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            display: block;
+            margin: 20px auto;
+            min-height: 48px;
+            min-width: 120px;
+        }
+
+        .next-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .next-button:hover {
+                transform: none;
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+            transition: width 0.5s ease;
+        }
+
+        .timer {
+            text-align: center;
+            font-size: 24px;
+            color: #666;
+            margin: 10px 0;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes correctPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes wrongShake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-10px);
+            }
+            75% {
+                transform: translateX(10px);
+            }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: clamp(20px, 4vw, 30px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: clamp(12px, 2.5vw, 15px) clamp(20px, 4vw, 30px);
+            border-radius: 50px;
+            font-size: clamp(15px, 3vw, 18px);
+            animation: slideUp 0.3s ease;
+            z-index: 1000;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        @keyframes slideUp {
+            from {
+                bottom: -50px;
+                opacity: 0;
+            }
+            to {
+                bottom: 30px;
+                opacity: 1;
+            }
+        }
+
+        .word-card {
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 12px;
+            padding: clamp(12px, 3vw, 20px) clamp(10px, 2vw, 15px);
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .word-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+            background: linear-gradient(135deg, #e8eaf6 0%, #f3e5f5 100%);
+        }
+
+        @media (max-width: 768px) {
+            .word-card:hover {
+                transform: translateY(-1px);
+                background: linear-gradient(135deg, #e8eaf6 0%, #f3e5f5 100%);
+            }
+        }
+
+        .word-card.clicked {
+            background: linear-gradient(135deg, #e8eaf6 0%, #f3e5f5 100%);
+            border-color: #667eea;
+            transform: scale(0.95);
+            transition: all 0.2s ease;
+        }
+
+        .haraka-display {
+            font-size: clamp(32px, 7vw, 48px);
+            color: #667eea;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        .word-emoji {
+            font-size: clamp(40px, 8vw, 60px);
+            margin: clamp(10px, 2vw, 15px) 0;
+        }
+
+        .word-text {
+            font-size: clamp(18px, 4vw, 24px);
+            color: #333;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        .circle-word-card {
+            background: white;
+            border: 4px solid #e0e0e0;
+            border-radius: 15px;
+            padding: clamp(20px, 4vw, 30px) clamp(15px, 3vw, 20px);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-size: clamp(28px, 6vw, 36px);
+            font-weight: bold;
+            color: #333;
+            position: relative;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .circle-word-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .circle-word-card:hover {
+                transform: translateY(-2px);
+            }
+        }
+
+        .circle-word-card.selected {
+            border-color: #667eea;
+            border-width: 5px;
+            background: linear-gradient(135deg, #e8eaf6 0%, #f3e5f5 100%);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+        }
+
+        .circle-word-card.correct {
+            border-color: #4caf50;
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+            animation: correctPulse 0.6s ease;
+        }
+
+        .circle-word-card.wrong {
+            border-color: #f44336;
+            background: linear-gradient(135deg, #ffcdd2 0%, #ef9a9a 100%);
+            animation: wrongShake 0.6s ease;
+        }
+
+        .circle-word-card .check-mark {
+            position: absolute;
+            top: clamp(8px, 2vw, 10px);
+            right: clamp(8px, 2vw, 10px);
+            font-size: clamp(24px, 5vw, 32px);
+            display: none;
+        }
+
+        .circle-word-card.correct .check-mark {
+            display: block;
+        }
+
+        .circle-word-card.wrong .check-mark {
+            display: block;
+        }
+
+        .sentence-parts-container {
+            display: flex;
+            justify-content: center;
+            gap: clamp(10px, 2vw, 15px);
+            flex-wrap: wrap;
+            margin: clamp(20px, 4vw, 30px) 0;
+        }
+
+        .sentence-part {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: clamp(15px, 3vw, 20px) clamp(20px, 4vw, 30px);
+            border-radius: 12px;
+            font-size: clamp(22px, 5vw, 32px);
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sentence-part:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .sentence-part:hover {
+                transform: translateY(-2px) scale(1.02);
+            }
+        }
+
+        .sentence-part.used {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: scale(0.9);
+        }
+
+        .sentence-emoji {
+            font-size: clamp(60px, 12vw, 100px);
+            text-align: center;
+            margin: clamp(15px, 3vw, 20px) 0;
+        }
+
+        .sentence-display {
+            background: #f5f5f5;
+            border: 3px dashed #667eea;
+            border-radius: 12px;
+            padding: clamp(20px, 4vw, 30px);
+            margin: clamp(20px, 4vw, 30px) 0;
+            text-align: center;
+            font-size: clamp(24px, 5vw, 36px);
+            font-weight: bold;
+            color: #333;
+            min-height: clamp(100px, 15vw, 120px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: clamp(8px, 1.5vw, 10px);
+        }
+
+        .sentence-display.empty {
+            color: #999;
+            font-size: clamp(18px, 3.5vw, 24px);
+            line-height: 1.4;
+        }
+
+        .sentence-display.correct {
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+            border-color: #4caf50;
+            animation: correctPulse 0.6s ease;
+        }
+
+        .built-word {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: clamp(12px, 2.5vw, 15px) clamp(18px, 4vw, 25px);
+            border-radius: 10px;
+            font-size: clamp(22px, 5vw, 32px);
+            font-weight: bold;
+            display: inline-block;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .circle-word-emoji {
+            font-size: clamp(48px, 10vw, 64px);
+            margin-bottom: clamp(10px, 2vw, 15px);
+        }
+
+        .circle-word-text {
+            font-size: clamp(20px, 4.5vw, 28px);
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="container">
+   <header class="header">
+    <h1>رحلة في عالم الحروف 🌟</h1>
+    <p>استكشف الحروف العربية بطريقة ممتعة وتفاعلية</p><br>
+     <h1>Un voyage dans le monde des lettres 🌟</h1>
+    <p>Explorez les lettres arabes de manière amusante et interactive</p>
+     <p>Centre Cultuel & Culturel-Bourgoin@</p>
+     <center><a href="" class="image"><img src="images/voya.png" alt="" data-position=" center  center " /></a></center>
+   </header>
+   <main id="mainMenu" class="main-menu">
+    <div class="stats-container">
+     <div class="stat-card">
+      <div class="stat-value" id="totalStars">
+       0
+      </div>
+      <div class="stat-label">
+       ⭐ النجوم
+      </div>
+     </div>
+     <div class="stat-card">
+      <div class="stat-value" id="completedLetters">
+       0
+      </div>
+      <div class="stat-label">
+       ✅ حروف مكتملة
+      </div>
+     </div>
+     <div class="stat-card">
+      <div class="stat-value" id="totalAttempts">
+       0
+      </div>
+      <div class="stat-label">
+       🎮 محاولات
+      </div>
+     </div>
+    </div><button class="start-button" onclick="showLettersGrid()">ابدأ الرحلة 🚀</button>
+   </main>
+    <p>©Tous droits réserves 2025.v.2</p>
+   <div id="lettersGrid" class="hidden">
+    <div class="main-menu">
+     <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+     </div>
+     <h2 style="color: #667eea; margin-bottom: 20px;">اختر حرفاً للتعلم</h2>
+     <div class="letters-grid" id="lettersContainer"></div>
+    </div>
+   </div>
+   <div id="activityScreen" class="activity-screen hidden">
+    <div class="activity-header"><button class="back-button" onclick="backToGrid()">رجوع ←</button>
+     <h2>تعلم الحرف</h2>
+    </div>
+    <div class="timer" id="timer">
+     ⏱️ الوقت: <span id="timeDisplay">0</span>s
+    </div>
+    <div class="letter-display" id="currentLetter">
+     أ
+    </div>
+    <div style="text-align: center; font-size: clamp(18px, 4vw, 24px); color: #764ba2; margin: -20px 0 20px 0; font-weight: bold;" id="pronunciationDisplay">
+     alif
+    </div>
+    <div class="feedback" id="feedbackMessage"></div>
+    <div class="activity-options" id="optionsContainer"></div><button class="next-button hidden" id="nextButton" onclick="nextActivity()">التالي</button>
+   </div>
+   <div id="listenActivity" class="activity-screen hidden">
+    <div class="activity-header"><button class="back-button" onclick="backToGrid()">رجوع ←</button>
+     <h2 style="color: #667eea;">أَسْتَمِعُ وَ أُلاَحِظْ</h2>
+    </div>
+    <div class="letter-display" id="listenLetter" style="font-size: clamp(70px, 13vw, 100px);">
+     أ
+    </div>
+    <div style="text-align: center; font-size: clamp(16px, 3.5vw, 22px); color: #764ba2; margin: -10px 0 clamp(20px, 4vw, 30px) 0; font-weight: bold;" id="listenPronunciation">
+     alif
+    </div>
+    <div class="activity-options" id="wordsContainer" style="grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; max-width: 900px; margin: 0 auto;">
+    </div>
+    <style>
+                @media (min-width: 768px) {
+                    #wordsContainer {
+                        grid-template-columns: repeat(4, 1fr) !important;
+                    }
+                }
+                @media (max-width: 480px) {
+                    #wordsContainer {
+                        grid-template-columns: repeat(2, 1fr) !important;
+                        gap: 12px !important;
+                    }
+                }
+            </style><button class="next-button" style="margin-top: 30px;" onclick="nextToCircleActivity()">التالي</button>
+   </div>
+   <div id="circleActivity" class="activity-screen hidden">
+    <div class="activity-header"><button class="back-button" onclick="backToGrid()">رجوع ←</button>
+     <h2 style="color: #667eea;" id="circleActivityTitle">إِضْغَطْ عَلَى كَلِمَةِ حَرْفَ</h2>
+    </div>
+    <div class="letter-display" id="circleLetter" style="font-size: 100px;">
+     أ
+    </div>
+    <div class="feedback" id="circleFeedback"></div>
+    <div class="activity-options" id="circleWordsContainer" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; max-width: 700px; margin: 30px auto;">
+    </div>
+    <style>
+                @media (min-width: 768px) {
+                    #circleWordsContainer {
+                        grid-template-columns: repeat(2, 1fr) !important;
+                        gap: 20px !important;
+                    }
+                }
+                @media (max-width: 480px) {
+                    #circleWordsContainer {
+                        grid-template-columns: 1fr !important;
+                        gap: 12px !important;
+                    }
+                }
+            </style><button class="next-button hidden" id="circleNextButton" onclick="nextToSentenceActivity()">التالي</button>
+   </div>
+   <div id="sentenceActivity" class="activity-screen hidden">
+    <div class="activity-header"><button class="back-button" onclick="backToGrid()">رجوع ←</button>
+     <h2 style="color: #667eea;">أَقْرَأُ ثُمَّ أَكْتُبُ الجُمْلَةَ</h2>
+    </div>
+    <div class="sentence-emoji" id="sentenceEmoji">
+     📝
+    </div>
+    <div class="sentence-parts-container" id="sentencePartsContainer"></div>
+    <div class="sentence-display" id="sentenceDisplay">
+     اقرأ الكلمات أعلاه وكوّن الجملة
+    </div><button class="next-button" style="margin-top: 30px;" onclick="nextToQuizActivity()">التالي</button>
+   </div>
+  </div>
+  <script>
+        const arabicLetters = [
+            { letter: 'أ', name: 'ألف', pronunciation: 'alif', words: [
+                { text: 'أَسَدٌ', haraka: 'أَ', emoji: '🦁' },
+                { text: 'أُمٌّ', haraka: 'أُ', emoji: '🧕🏻' },
+                { text: 'إِبْرَةٌ', haraka: 'إِ', emoji: '🪡' },
+                { text: 'كَأْسٌ', haraka: 'أْ', emoji: '🥛' }
+            ], circleWords: [
+                { word: 'أَرْنَبٌ', hasLetter: true, emoji: '🐰' },
+                { word: 'عِنَبٌ', hasLetter: false, emoji: '🍇' },
+                { word: 'مَاءٌ', hasLetter: true, emoji: '💧' },
+                { word: 'شَمْسٌ', hasLetter: false, emoji: '🌅' }
+            ], sentence: { parts: ['يَأْكُلُ', 'أَحْمَدُ', 'تُفَّاحَةً'], full: 'يَأْكُلُ أَحْمَدُ تُفَّاحَةً.', emoji: '🍎' }},
+            { letter: 'ب', name: 'باء', pronunciation: 'ba', words: [
+                { text: 'بَطَّةٌ', haraka: 'بَ', emoji: '🦆' },
+                { text: 'بُرْتُقَالٌ', haraka: 'بُ', emoji: '🍊' },
+                { text: 'بِئْرٌ', haraka: 'بِ', emoji: '🕳️' },
+                { text: 'كَبْشٌ', haraka: 'بْ', emoji: '🐏' }
+            ], circleWords: [
+                { word: 'بَابٌ', hasLetter: true, emoji: '🚪' },
+                { word: 'تَاجٌ', hasLetter: false, emoji: '👑' },
+                { word: 'كِتَابٌ', hasLetter: true, emoji: '📖' },
+                { word: 'شَجَرَةٌ', hasLetter: false, emoji: '🌳' }
+            ], sentence: { parts: ['يَلْعَبُ', 'بَاسِمٌ', 'بِالكُرَةِ'], full: 'يَلْعَبُ بَاسِمٌ بِالكُرَةِ.', emoji: '⚽' }},
+            { letter: 'ت', name: 'تاء', pronunciation: 'ta', words: [
+                { text: 'تَاجٌ', haraka: 'تَ', emoji: '👑' },
+                { text: 'تُفّاحَةٌ', haraka: 'تُ', emoji: '🍎' },
+                { text: 'تِمْسَاحٌ', haraka: 'تِ', emoji: '🐊' },
+                { text: 'مَتْحَفٌ', haraka: 'تْ', emoji: '🏛️' }
+            ], circleWords: [
+                { word: 'تِمْسَاحٌ', hasLetter: true, emoji: '🐊' },
+                { word: 'جَمَلٌ', hasLetter: false, emoji: '🐫' },
+                { word: 'بَيْتٌ', hasLetter: true, emoji: '🏠' },
+                { word: 'قَلَمٌ', hasLetter: false, emoji: '✏️' }
+            ], sentence: { parts: ['تَأْكُلُ', 'تَالَا', 'تُفّاحَةٌ'], full:  'تاْلا تاْكَلُ تُفّاحَةٌ', emoji: '🍎' }},
+            { letter: 'ث', name: 'ثاء', pronunciation: 'tha', words: [
+                { text: 'ثَعْلَبٌ', haraka: 'ثَ', emoji: '🦊' },
+                { text: 'ثُومٌ', haraka: 'ثُ', emoji: '🧄' },
+                { text: 'ثِيَابٌ', haraka: 'ثِ', emoji: '👕' },
+                { text: 'اثْنَانِ', haraka: 'ثْ', emoji: '2️⃣' }
+            ], circleWords: [
+                { word: 'ثَلْجٌ', hasLetter: true, emoji: '❄️' },
+                { word: 'سَمَكٌ', hasLetter: false, emoji: '🐟' },
+                { word: 'أَثَاثٌ', hasLetter: true, emoji: '🛋️' },
+                { word: 'زَهْرَةٌ', hasLetter: false, emoji: '🌸' }
+            ], sentence: { parts: ['يَرْتَدِي', 'ثَامِرٌ', 'ثِيَابًا'], full: 'يَرْتَدِي ثَامِرٌ ثِيَابًا.', emoji: '👔' }},
+            { letter: 'ج', name: 'جيم', pronunciation: 'jim', words: [
+                { text: 'جَمَلٌ', haraka: 'جَ', emoji: '🐫' },
+                { text: 'جُبْنٌ', haraka: 'جُ', emoji: '🧀' },
+                { text: 'جِسْرٌ', haraka: 'جِ', emoji: '🌉' },
+                { text: 'عِجْلٌ', haraka: 'جْ', emoji: '🐄' }
+            ], circleWords: [
+                { word: 'جَوْزٌ', hasLetter: true, emoji: '🥥' },
+                { word: 'حُوتٌ', hasLetter: false, emoji: '🐋' },
+                { word: 'دَجَاجَةٌ', hasLetter: true, emoji: '🐔' },
+                { word: 'فَأْرٌ', hasLetter: false, emoji: '🐭' }
+            ], sentence: { parts: ['يُحِبُّ', 'جَمِيلٌ', 'الجُبْنَ'], full: 'يُحِبُّ جَمِيلٌ الجُبْنَ.', emoji: '🧀' }},
+            { letter: 'ح', name: 'حاء', pronunciation: 'ha', words: [
+                { text: 'حَمَامَةٌ', haraka: 'حَ', emoji: '🕊️' },
+                { text: 'حُوتٌ', haraka: 'حُ', emoji: '🐋' },
+                { text: 'حِصَانٌ', haraka: 'حِ', emoji: '🐴' },
+                { text: 'بَحْرٌ', haraka: 'حْ', emoji: '🌊' }
+            ], circleWords: [
+                { word: 'حَدِيقَةٌ', hasLetter: true, emoji: '🏞️' },
+                { word: 'خُبْزٌ', hasLetter: false, emoji: '🍞' },
+                { word: 'تُفَّاحٌ', hasLetter: true, emoji: '🍎' },
+                { word: 'دُبٌّ', hasLetter: false, emoji: '🐻' }
+            ], sentence: { parts: ['يَرْكَبُ', 'حَسَّانُ', 'الحِصَانَ'], full: 'يَرْكَبُ حَسَّانُ الحِصَانَ.', emoji: '🐴' }},
+            { letter: 'خ', name: 'خاء', pronunciation: 'kha', words: [
+                { text: 'خَرُوفٌ', haraka: 'خَ', emoji: '🐑' },
+                { text: 'خُبْزٌ', haraka: 'خُ', emoji: '🍞' },
+                { text: 'خِيَارٌ', haraka: 'خِ', emoji: '🥒' },
+                { text: 'نَخْلَةٌ', haraka: 'خْ', emoji: '🌴' }
+            ], circleWords: [
+                { word: 'خَاتَمٌ', hasLetter: true, emoji: '💍' },
+                { word: 'حَلِيبٌ', hasLetter: false, emoji: '🥛' },
+                { word: 'بَطِّيخٌ', hasLetter: true, emoji: '🍉' },
+                { word: 'رَمْلٌ', hasLetter: false, emoji: '🏖️' }
+            ], sentence: { parts: ['يَشْتَرِي', 'خَالِدٌ', 'خُبْزًا'], full: 'يَشْتَرِي خَالِدٌ خُبْزًا.', emoji: '🍞' }},
+            { letter: 'د', name: 'دال', pronunciation: 'dal', words: [
+                { text: 'دَجَاجَةٌ', haraka: 'دَ', emoji: '🐔' },
+                { text: 'دُبٌّ', haraka: 'دُ', emoji: '🐻' },
+                { text: 'دِيكٌ', haraka: 'دِ', emoji: '🐓' },
+                { text: 'مَدْرَسَةٌ', haraka: 'دْ', emoji: '🏫' }
+            ], circleWords: [
+                { word: 'دَرَّاجَةٌ', hasLetter: true, emoji: '🚲' },
+                { word: 'ذَهَبٌ', hasLetter: false, emoji: '🪙' },
+                { word: 'وَرْدَةٌ', hasLetter: true, emoji: '🌹' },
+                { word: 'زَيْتُونٌ', hasLetter: false, emoji: '🫒' }
+            ], sentence: { parts: ['دَخَلَ', 'دَانِيَالُ', 'الدَّارَ'], full: 'دَخَلَ دَانِيَالُ الدَّارَ.', emoji: '🏠' }},
+            { letter: 'ذ', name: 'ذال', pronunciation: 'dhal', words: [
+                { text: 'ذَهَبٌ', haraka: 'ذَ', emoji: '🪙' },
+                { text: 'ذُرَةٌ', haraka: 'ذُ', emoji: '🌽' },
+                { text: 'ذِئْبٌ', haraka: 'ذِ', emoji: '🐺' },
+                { text: 'مِذْيَاعٌ', haraka: 'ذْ', emoji: '📻' }
+            ], circleWords: [
+                { word: 'ذِرَاعٌ', hasLetter: true, emoji: '💪' },
+                { word: 'دَوَاءٌ', hasLetter: false, emoji: '💊' },
+                { word: 'حِذاءٌ', hasLetter: true, emoji: '👟' },
+                { word: 'كَرَزْ', hasLetter: false, emoji: '🍒' }
+            ], sentence: { parts: ['يَأْكُلُ', 'ذَاكِرٌ', 'ذُرَةً'], full: 'يَأْكُلُ ذَاكِرٌ ذُرَةً.', emoji: '🌽' }},
+            { letter: 'ر', name: 'راء', pronunciation: 'ra', words: [
+                { text: 'رَمْلٌ', haraka: 'رَ', emoji: '🏖️' },
+                { text:'رُمْحٌ', haraka: 'رُ', emoji: '🏹' },
+                { text: 'رِيشَةٌ', haraka: 'رِ', emoji: '🪶' },
+                { text: 'قُرْآنٌ', haraka: 'رْ', emoji: '📖' }
+            ], circleWords: [
+                { word: 'رَسَّامٌ', hasLetter: true, emoji: '👨‍🎨' },
+                { word: 'زَهْرَةٌ', hasLetter: true, emoji: '🌸' },
+                { word: 'عُصْفُورٌ', hasLetter: true, emoji: '🐦' },
+                { word: 'سَمَكٌ', hasLetter: false, emoji: '🐟' }
+            ], sentence: { parts: ['يَرْسُمُ', 'رَامِي', 'الوُرُودَ'], full: 'يَرْسُمُ رَامِي الوُرُودَ.', emoji: '🎨' }},
+            { letter: 'ز', name: 'زاي', pronunciation: 'zay', words: [
+                { text: 'زَهْرَةٌ', haraka: 'زَ', emoji: '🌸' },
+                { text: 'زُجَاجٌ', haraka: 'زُ', emoji: '🍶' },
+                { text: 'جَزِيرَةٌ', haraka: 'زِ', emoji: '🏝️' },
+                { text: 'كَرَزْ', haraka: 'زْ', emoji: '🍒' }
+            ], circleWords: [
+                { word: 'زَرَافَةٌ', hasLetter: true, emoji: '🦒' },
+                { word: 'رَايَةٌ', hasLetter: false, emoji: '🚩' },
+                { word: 'مَوْزٌ', hasLetter: true, emoji: '🍌' },
+                { word: 'شَمْسٌ', hasLetter: false, emoji: '☀️' }
+            ], sentence: { parts: ['تَقْطِفُ', 'زَيْنَبُ', 'الزُّهُورَ'], full: 'تَقْطِفُ زَيْنَبُ الزُّهُورَ.', emoji: '🌺' }},
+            { letter: 'س', name: 'سين', pronunciation: 'sin', words: [
+                { text: 'سَمَكَةٌ', haraka: 'سَ', emoji: '🐟' },
+                { text: 'سُلَحْفَاةٌ', haraka: 'سُ', emoji: '🐢' },
+                { text: 'سِكِّينٌ', haraka: 'سِ', emoji: '🔪' },
+                { text: 'تِسْعَةٌ', haraka: 'سْ', emoji: '9️⃣' }
+            ], circleWords: [
+                { word: 'سَبْعَةٌ', hasLetter: true, emoji: '7️⃣' },
+                { word: 'صَابُونٌ', hasLetter: false, emoji: '🧼' },
+                { word: 'فُسْتَانٌ', hasLetter: true, emoji: '👗' },
+                { word: 'ضِفْدَعٌ', hasLetter: false, emoji: '🐸' }
+            ], sentence: { parts: ["سَافَّرَ","سَميرُ" ,"سِوِيسْرَا" ], full: " سَافَّرَ سَميرُ سِوِيسْرَا ", emoji: '🛫' }},
+            { letter: 'ش', name: 'شين', pronunciation: 'shin', words: [
+                { text: 'شَمْسٌ', haraka: 'شَ', emoji: '🌄' },
+                { text: 'شُرْطِيٌّ', haraka: 'شُ', emoji: '👮' },
+                { text: 'شِتَاءٌ', haraka: 'شِ', emoji: '⛈️' },
+                { text: 'عُشْبٌ', haraka: 'شْ', emoji: '🌱' }
+            ], circleWords: [
+                { word: 'شَجَرَةٌ', hasLetter: true, emoji: '🌳' },
+                { word: 'سَيَّارَةٌ', hasLetter: false, emoji: '🚗' },
+                { word: 'قُمَاشٌ', hasLetter: true, emoji: '🧵' },
+                { word: 'طَائِرٌ', hasLetter: false, emoji: '🐦' }
+            ], sentence: { parts: ['تُشْرِقُ', 'الشَّمْسُ', 'صَبَاحًا'], full: 'تُشْرِقُ الشَّمْسُ صَبَاحًا.', emoji: '🌅' }},
+            { letter: 'ص', name: 'صاد', pronunciation: 'sad', words: [
+                { text: 'صَقْرٌ', haraka: 'صَ', emoji: '🦅' },
+                { text: 'صُنْدُوقٌ', haraka: 'صُ', emoji: '📦' },
+                { text: 'صِنَارَةٌ', haraka: 'صِ', emoji: '🎣' },
+                { text: 'مَصْحَفٌ', haraka: 'صْ', emoji: '📕' }
+            ], circleWords: [
+                { word: 'صَابُونٌ', hasLetter: true, emoji: '🧼' },
+                { word: 'ضَوْءٌ', hasLetter: false, emoji: '💡' },
+                { word: 'قَمِيصٌ', hasLetter: true, emoji: '👕' },
+                { word: 'طَبِيبٌ', hasLetter: false, emoji: '👨‍⚕️' }
+            ], sentence: { parts: ['يَصْطَادُ', 'صَالِحٌ', 'الأَسْمَاكَ'], full: 'يَصْطَادُ صَالِحٌ الأَسْمَاكَ.', emoji: '🎣' }},
+            { letter: 'ض', name: 'ضاد', pronunciation: 'dad', words: [
+                { text: 'ضَوْءٌ', haraka: 'ضَ', emoji: '💡' },
+                { text: 'وُضُوءٌ', haraka: 'ضُ', emoji: '🚿' },
+                { text: 'ضِفْدَعٌ', haraka: 'ضِ', emoji: '🐸' },
+                { text: 'مِضْرَبٌ', haraka: 'ضْ', emoji: '🏏' }
+            ], circleWords: [
+                { word: 'ضَبَابٌ', hasLetter: true, emoji: '🌫️' },
+                { word: 'صَكٌّ', hasLetter: false, emoji: '📄' },
+                { word: 'خُضَرٌ', hasLetter: true, emoji: '🥬' },
+                { word: 'ظِلٌّ', hasLetter: false, emoji: '🌴' }
+            ], sentence: { parts: ['تَتَوَضَّأُ', 'ضِيَاءْ', 'لِلصَّلاَةِ'], full: 'تَتَوَضَّأُ ضِيَاءْ لِلصَّلاَةِ.', emoji: '🕌' }},
+            { letter: 'ط', name: 'طاء', pronunciation: 'ta', words: [
+                { text: 'طَائِرٌ', haraka: 'طَ', emoji: '🦜' },
+                { text: 'طُيُورٌ', haraka: 'طُ', emoji: '🐦‍⬛🐦🕊️' },
+                { text: 'طِفْلٌ', haraka: 'طِ', emoji: '👶' },
+                { text: 'سَطْرٌ', haraka: 'طْ', emoji: '📝' }
+            ], circleWords: [
+                { word:" طَائِرَةٌ", hasLetter: true, emoji: '🛩️' },
+                { word: 'ظُفْرٌ', hasLetter: false, emoji: '💅' },
+                { word: 'بَطَاطِسٌ', hasLetter: true, emoji: '🥔' },
+                { word: 'عِنَبٌ', hasLetter: false, emoji: '🍇' }
+            ], sentence: { parts: ['يَطْبُخُ', 'طَارِقٌ', 'الطَّعَامَ'], full: 'يَطْبُخُ طَارِقٌ الطَّعَامَ.', emoji: '🍲' }},
+            { letter: 'ظ', name: 'ظاء', pronunciation: 'za', words: [
+                { text: 'ظَبْيٌ', haraka: 'ظَ', emoji: '🦌' },
+                { text: 'ظُفْرٌ', haraka: 'ظُ', emoji: '💅' },
+                { text: 'ظِلٌّ', haraka: 'ظِ', emoji: '🌳' },
+                { text: 'عَظْمٌ', haraka: 'ظْ', emoji: '🦴' }
+            ], circleWords: [
+                { word: 'ظَرْفٌ', hasLetter: true, emoji: '📮' },
+                { word: 'طَبِيبٌ', hasLetter: false, emoji: '👨‍⚕️' },
+                { word: 'مَنْظَرٌ', hasLetter: true, emoji: '🏞️' },
+                { word: 'غَزَالٌ', hasLetter: false, emoji: '🦌' }
+            ], sentence: { parts: ['يَجْلِسُ', 'ظَافِرٌ', 'بِالظِّلِّ'], full: 'يَجْلِسُ ظَافِرٌ بِالظِّلِّ.', emoji: '🌴' }},
+            { letter: 'ع', name: 'عين', pronunciation: 'ayn', words: [
+                { text: 'عَيْنٌ', haraka: 'عَ', emoji: '👁️' },
+                { text: 'عُصْفُورٌ', haraka: 'عُ', emoji: '🐦' },
+                { text: 'عِنَبٌ', haraka: 'عِ', emoji: '🍇' },
+                { text: 'ثَعْلَبٌ', haraka: 'عْ', emoji: '🦊' }
+            ], circleWords: [
+                { word: 'عَسَلٌ', hasLetter: true, emoji: '🍯' },
+                { word: 'غُرَابٌ', hasLetter: false, emoji: '🐦‍⬛' },
+                { word: 'شَمْعَةٌ', hasLetter: true, emoji: '🕯️' },
+                { word: 'فَرَاشَةٌ', hasLetter: false, emoji: '🦋' }
+            ], sentence: { parts: ['يَأْكُلُ', 'عَلِيٌّ', 'العِنَبَ'], full: 'يَأْكُلُ عَلِيٌّ العِنَبَ.', emoji: '🍇' }},
+            { letter: 'غ', name: 'غين', pronunciation: 'ghayn', words: [
+                { text: 'غَزَالٌ', haraka: 'غَ', emoji: '🦌' },
+                { text: 'غُرَابٌ', haraka: 'غُ', emoji: '🐦‍⬛' },
+                { text: 'غِرَاءٌ', haraka: 'غِ', emoji: '🧴' },
+                { text: 'مِغْنَاطِيسٌ', haraka: 'غْ', emoji: '🧲' }
+            ], circleWords: [
+                { word: 'غَابَةٌ', hasLetter: true, emoji: '🌲' },
+                { word: 'عَصِيرٌ', hasLetter: false, emoji: '🧃' },
+                { word: 'دِمَاغٌ', hasLetter: true, emoji: '🧠' },
+                { word: 'قِطَّةٌ', hasLetter: false, emoji: '🐱' }
+            ], sentence: { parts: ['يَرْكُضُ', 'الغَزَالُ', 'الصَّغِيرُ'], full: 'يَرْكُضُ الغَزَالُ الصَّغِيرُ.', emoji: '🦌' }},
+            { letter: 'ف', name: 'فاء', pronunciation: 'fa', words: [
+                { text: 'فَأْرٌ', haraka: 'فَ', emoji: '🐭' },
+                { text: 'فُسْتَانٌ', haraka: 'فُ', emoji: '👗' },
+                { text: 'فِيلٌ', haraka: 'فِ', emoji: '🐘' },
+                { text: 'مِفْتَاحٌ', haraka: 'فْ', emoji: '🔑' }
+            ], circleWords: [
+                { word: 'فَرَاشَةٌ', hasLetter: true, emoji: '🦋' },
+                { word: 'قَلَمٌ', hasLetter: false, emoji: '✏️' },
+                { word: 'هَاتِفٌ', hasLetter: true, emoji: '📱' },
+                { word: 'كِتَابٌ', hasLetter: false, emoji: '📖' }
+            ], sentence: { parts: ['تَطِيرُ', 'الفَرَاشَةُ', 'الجَمِيلَةُ'], full: 'تَطِيرُ الفَرَاشَةُ الجَمِيلَةُ.', emoji: '🦋' }},
+            { letter: 'ق', name: 'قاف', pronunciation: 'qaf', words: [
+                { text: 'قَمَرٌ', haraka: 'قَ', emoji: '🌙' },
+                { text: 'قُمَاشٌ', haraka: 'قُ', emoji: '🧵' },
+                { text: 'قِطَّةٌ', haraka: 'قِ', emoji: '🐱' },
+                { text: 'مِقْلَمَةٌ', haraka: 'قْ', emoji: '📝' }
+            ], circleWords: [
+                { word: 'قَلْبٌ', hasLetter: true, emoji: '❤️' },
+                { word: 'كَرَسِيٌّ', hasLetter: false, emoji: '🪑' },
+                { word: 'بُنْدُقٌ', hasLetter: true, emoji: '🌰' },
+                { word: 'لَيْمُونٌ', hasLetter: false, emoji: '🍋' }
+            ], sentence: { parts: ['يَقْرَأُ', 'قَاسِمٌ', 'القُرْآنَ'], full: 'يَقْرَأُ قَاسِمٌ القُرْآنَ.', emoji: '📖' }},
+            { letter: 'ك', name: 'كاف', pronunciation: 'kaf', words: [
+                { text: 'كَلْبٌ', haraka: 'كَ', emoji: '🐕' },
+                { text: 'كُرَةٌ', haraka: 'كُ', emoji: '⚽' },
+                { text: 'كِتَابٌ', haraka: 'كِ', emoji: '📖' },
+                { text: 'مَكْتَبٌ', haraka: 'كْ', emoji: '📚' }
+            ], circleWords: [
+                { word: 'كُرْسِيٌّ', hasLetter: true, emoji: '🪑' },
+                { word: 'لَوْحَةٌ', hasLetter: false, emoji: '🖼️' },
+                { word: 'سَمَكَةٌ', hasLetter: true, emoji: '🐟' },
+                { word: 'مِظَلَّةٌ', hasLetter: false, emoji: '☂️' }
+            ], sentence: { parts: ['يَكْتُبُ', 'كَرِيمٌ', 'الدَّرْسَ'], full: 'يَكْتُبُ كَرِيمٌ الدَّرْسَ.', emoji: '✍️' }},
+            { letter: 'ل', name: 'لام', pronunciation: 'lam', words: [
+                { text: 'لَيْمُونٌ', haraka: 'لَ', emoji: '🍋' },
+                { text: 'لُؤْلُؤٌ', haraka: 'لُ', emoji: '🦪' },
+                { text: 'لِسَانٌ', haraka: 'لِ', emoji: '👅' },
+                { text: 'فُلْفُلٌ', haraka: 'لْ', emoji: '🌶️' }
+            ], circleWords: [
+                { word: 'لَوْحَةٌ', hasLetter: true, emoji: '🖼️' },
+                { word: 'مِقَصٌّ', hasLetter: false, emoji: '✂️' },
+                { word: 'جَمَلٌ', hasLetter: true, emoji: '🐫' },
+                { word: 'نَافِذَةٌ', hasLetter: false, emoji: '🪟' }
+            ], sentence: { parts: ['تَشْرَبُ', 'لَيْلَى', 'اللَّبَنَ'], full: 'تَشْرَبُ لَيْلَى اللَّبَنَ.', emoji: '🥛' }},
+            { letter: 'م', name: 'ميم', pronunciation: 'mim', words: [
+                { text: 'مَاءٌ', haraka: 'مَ', emoji: '💧' },
+                { text: 'مُعَلِمٌ', haraka: 'مُ', emoji: '👨‍🏫' },
+                { text: 'مِفْتَاحٌ', haraka: 'مِ', emoji: '🗝️' },
+                { text: 'طَمَاطِمْ', haraka: 'مْ', emoji: '🍅' }
+            ], circleWords: [
+                { word: 'مِظَلَّةٌ', hasLetter: true, emoji: '☂️' },
+                { word: 'نَجْمٌ', hasLetter: true, emoji: '⭐' },
+                { word: 'قَلَمٌ', hasLetter: true, emoji: '✏️' },
+                { word: 'هِلَالٌ', hasLetter: false, emoji: '🌙' }
+            ], sentence: { parts: ['يَشْرَبُ', 'مُحَمَّدٌ', 'المَاءَ'], full: 'يَشْرَبُ مُحَمَّدٌ المَاءَ.', emoji: '💧' }},
+            { letter: 'ن', name: 'نون', pronunciation: 'nun', words: [
+                { text: 'نَجْمٌ', haraka: 'نَ', emoji: '⭐' },
+                { text: 'نُورٌ', haraka: 'نُ', emoji: '💡' },
+                { text: 'نِمْرٌ', haraka: 'نِ', emoji: '🐅' },
+                { text: 'مَنْزِلٌ', haraka: 'نْ', emoji: '🏠' }
+            ], circleWords: [
+                { word: 'نَافِذَةٌ', hasLetter: true, emoji: '🪟' },
+                { word: 'وَرْدَةٌ', hasLetter: false, emoji: '🌹' },
+                { word: 'حَنَانْ', hasLetter: true, emoji: '👧' },
+                { word: 'يَدٌ', hasLetter: false, emoji: '✋' }
+            ], sentence: { parts: ['تَنَامُ', 'نُورَةُ', 'مُبَكِّرًا'], full: 'تَنَامُ نُورَةُ مُبَكِّرًا.', emoji: '😴' }},
+            { letter: 'ه', name: 'هاء', pronunciation: 'ha', words: [
+                { text: 'هَاتِفٌ', haraka: 'هَ', emoji: '📱' },
+                { text: 'هُدْهُدٌ', haraka: 'هُ', emoji: '🐦' },
+                { text: 'هِلَالٌ', haraka: 'هِ', emoji: '🌙' },
+                { text: 'زَهْرَةٌ', haraka: 'هْ', emoji: '🌸' }
+            ], circleWords: [
+                { word: 'هَدِيَّةٌ', hasLetter: true, emoji: '🎁' },
+                { word: 'يَاسَمِينُ', hasLetter: false, emoji: '🌼' },
+                { word: 'فَاكِهَةٌ', hasLetter: true, emoji: '🍓' },
+                { word: 'أَرْنَبٌ', hasLetter: false, emoji: '🐰' }
+            ], sentence: { parts: ['تَفْتَحُ', 'هُدَى', 'الهَدِيَّةَ'], full: 'تَفْتَحُ هُدَى الهَدِيَّةَ.', emoji: '🎁' }},
+            { letter: 'و', name: 'واو', pronunciation: 'waw', words: [
+                { text: 'وَرْدَةٌ', haraka: 'وَ', emoji: '🌹' },
+                { text: 'وُرُودٌ', haraka: 'وُ', emoji: '🌺🌹🌷' },
+                { text: 'وِسَادَةٌ', haraka: 'وِ', emoji: '🛏️' },
+                { text: 'صَوْتٌ', haraka: 'وْ', emoji: '🔊' }
+            ], circleWords: [
+                { word: 'وَلَدٌ', hasLetter: true, emoji: '👦' },
+                { word: 'يَمِينٌ', hasLetter: false, emoji: '👉' },
+                { word: 'طَاوُوسٌ', hasLetter: true, emoji: '🦚' },
+                { word: 'بَابٌ', hasLetter: false, emoji: '🚪' }
+            ], sentence: { parts: ['يَقِفُ', 'وَلِيدٌ', 'بِالوُسَطِ'], full: 'يَقِفُ وَلِيدٌ بِالوُسَطِ.', emoji: '🧍' }},
+            { letter: 'ي', name: 'ياء', pronunciation: 'ya', words: [
+                { text: 'يَدٌ', haraka: 'يَ', emoji: '✋' },
+                { text: 'يُونُس', haraka: 'يُ', emoji: '🚶' },
+                { text: 'يَمِينٌ', haraka: 'يِ', emoji: '👉' },
+                { text: 'بَيْتٌ', haraka: 'يْ', emoji: '🏡' }
+            ], circleWords: [
+                { word: 'يَاسَمِينُ', hasLetter: true, emoji: '🌼' },
+                { word: 'وَرْدَةٌ', hasLetter: false, emoji: '🌹' },
+                { word: 'حَقِيبَةٌ', hasLetter: true, emoji: '🎒' },
+                { word: 'مِرْآةٌ', hasLetter: false, emoji: '🪞' }
+            ], sentence: { parts: ['تُسَاعِدُ', 'يَاسْمِينُ', 'أُمَّهَا'], full: 'تُسَاعِدُ يَاسْمِينُ أُمَّهَا.', emoji: '👩‍👧' }}
+        ];
+
+        let userData = [];
+        let currentLetterData = null;
+        let startTime = 0;
+        let timerInterval = null;
+        let activityAnswered = false;
+
+        function loadUserData() {
+            const saved = localStorage.getItem('arabicLettersProgress');
+            if (saved) {
+                userData = JSON.parse(saved);
+            }
+            updateStats();
+        }
+
+        function saveUserData() {
+            localStorage.setItem('arabicLettersProgress', JSON.stringify(userData));
+            updateStats();
+        }
+
+        function updateStats() {
+            const totalStars = userData.reduce((sum, item) => sum + (item.stars || 0), 0);
+            const completedCount = userData.filter(item => item.completed).length;
+            const totalAttemptsCount = userData.reduce((sum, item) => sum + (item.attempts || 0), 0);
+
+            document.getElementById('totalStars').textContent = totalStars;
+            document.getElementById('completedLetters').textContent = completedCount;
+            document.getElementById('totalAttempts').textContent = totalAttemptsCount;
+
+            const progress = (completedCount / arabicLetters.length) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+        }
+
+        function showLettersGrid() {
+            document.getElementById('mainMenu').classList.add('hidden');
+            document.getElementById('lettersGrid').classList.remove('hidden');
+            renderLettersGrid();
+        }
+
+        function renderLettersGrid() {
+            const container = document.getElementById('lettersContainer');
+            container.innerHTML = '';
+
+            arabicLetters.forEach((letterObj) => {
+                const letterProgress = userData.find(u => u.letter === letterObj.letter);
+                const stars = letterProgress ? letterProgress.stars || 0 : 0;
+                const completed = letterProgress ? letterProgress.completed : false;
+
+                const card = document.createElement('div');
+                card.className = `letter-card ${completed ? 'completed' : ''}`;
+                card.onclick = () => startActivity(letterObj);
+
+                card.innerHTML = `
+                    <div class="letter-text">${letterObj.letter}</div>
+                    <div class="letter-name">${letterObj.name}</div>
+                    <div class="letter-name" style="color: #999; font-size: 14px;">${letterObj.pronunciation}</div>
+                    <div class="stars">${'⭐'.repeat(stars)}</div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function startActivity(letterObj) {
+            currentLetterData = letterObj;
+
+            document.getElementById('lettersGrid').classList.add('hidden');
+            document.getElementById('listenActivity').classList.remove('hidden');
+            document.getElementById('activityScreen').classList.add('hidden');
+
+            document.getElementById('listenLetter').textContent = letterObj.letter;
+            document.getElementById('listenPronunciation').textContent = letterObj.pronunciation;
+
+            renderWordCards();
+        }
+
+        function renderWordCards() {
+            const container = document.getElementById('wordsContainer');
+            container.innerHTML = '';
+
+            currentLetterData.words.forEach(wordObj => {
+                const card = document.createElement('div');
+                card.className = 'word-card';
+
+                card.innerHTML = `
+                    <div class="haraka-display">${wordObj.haraka}</div>
+                    <div class="word-emoji">${wordObj.emoji}</div>
+                    <div class="word-text">${wordObj.text}</div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function nextToCircleActivity() {
+            document.getElementById('listenActivity').classList.add('hidden');
+            document.getElementById('circleActivity').classList.remove('hidden');
+
+            document.getElementById('circleLetter').textContent = currentLetterData.letter;
+            document.getElementById('circleActivityTitle').textContent = `اضْغَطْ عَلَى كَلِمَةِ حَرْفِ ${currentLetterData.letter}`;
+
+            renderCircleWords();
+        }
+
+        let selectedCircleWords = [];
+        
+        function renderCircleWords() {
+            const container = document.getElementById('circleWordsContainer');
+            container.innerHTML = '';
+            selectedCircleWords = [];
+
+            document.getElementById('circleFeedback').textContent = '';
+            document.getElementById('circleFeedback').className = 'feedback';
+            document.getElementById('circleNextButton').classList.add('hidden');
+
+            const shuffledWords = [...currentLetterData.circleWords]
+                .map((wordObj, originalIndex) => ({ ...wordObj, originalIndex }))
+                .sort(() => Math.random() - 0.5);
+
+            shuffledWords.forEach((wordObj) => {
+                const card = document.createElement('div');
+                card.className = 'circle-word-card';
+                card.dataset.index = wordObj.originalIndex;
+                card.dataset.hasLetter = wordObj.hasLetter;
+
+                card.innerHTML = `
+                    <div class="circle-word-emoji">${wordObj.emoji}</div>
+                    <div class="circle-word-text">${wordObj.word}</div>
+                    <span class="check-mark">${wordObj.hasLetter ? '✓' : '✗'}</span>
+                `;
+
+                card.onclick = () => toggleCircleWord(card, wordObj);
+                container.appendChild(card);
+            });
+        }
+
+        function toggleCircleWord(card, wordObj) {
+            if (card.classList.contains('correct') || card.classList.contains('wrong')) {
+                return;
+            }
+
+            const index = card.dataset.index;
+            const selectedIndex = selectedCircleWords.indexOf(index);
+
+            if (selectedIndex > -1) {
+                selectedCircleWords.splice(selectedIndex, 1);
+                card.classList.remove('selected');
+            } else {
+                selectedCircleWords.push(index);
+                card.classList.add('selected');
+            }
+
+            checkCircleAnswers();
+        }
+
+        function checkCircleAnswers() {
+            const allCards = document.querySelectorAll('.circle-word-card');
+            let allCorrect = true;
+            let hasSelections = selectedCircleWords.length > 0;
+
+            if (!hasSelections) return;
+
+            allCards.forEach(card => {
+                const index = card.dataset.index;
+                const hasLetter = card.dataset.hasLetter === 'true';
+                const isSelected = selectedCircleWords.includes(index);
+
+                if (isSelected) {
+                    if (hasLetter) {
+                        card.classList.add('correct');
+                        card.classList.remove('wrong', 'selected');
+                    } else {
+                        card.classList.add('wrong');
+                        card.classList.remove('correct', 'selected');
+                        allCorrect = false;
+                    }
+                }
+            });
+
+            const correctCount = currentLetterData.circleWords.filter(w => w.hasLetter).length;
+            if (selectedCircleWords.length === correctCount && allCorrect) {
+                document.getElementById('circleFeedback').textContent = 'ممتاز! 🌟';
+                document.getElementById('circleFeedback').className = 'feedback success';
+                document.getElementById('circleNextButton').classList.remove('hidden');
+                
+                allCards.forEach(card => {
+                    card.style.pointerEvents = 'none';
+                });
+            }
+        }
+
+        function nextToSentenceActivity() {
+            document.getElementById('circleActivity').classList.add('hidden');
+            document.getElementById('sentenceActivity').classList.remove('hidden');
+
+            renderSentenceActivity();
+        }
+
+        let selectedWords = [];
+        let shuffledParts = [];
+
+        function renderSentenceActivity() {
+            const sentence = currentLetterData.sentence;
+            selectedWords = [];
+            
+            document.getElementById('sentenceEmoji').textContent = sentence.emoji;
+            
+            shuffledParts = [...sentence.parts].sort(() => Math.random() - 0.5);
+            
+            const partsContainer = document.getElementById('sentencePartsContainer');
+            partsContainer.innerHTML = '';
+
+            shuffledParts.forEach((part, index) => {
+                const partCard = document.createElement('div');
+                partCard.className = 'sentence-part';
+                partCard.textContent = part;
+                partCard.dataset.word = part;
+                partCard.dataset.index = index;
+                partCard.onclick = () => selectWord(partCard, part, index);
+                partsContainer.appendChild(partCard);
+            });
+
+            const displayArea = document.getElementById('sentenceDisplay');
+            displayArea.className = 'sentence-display empty';
+            displayArea.textContent = 'اضغط على الكلمات لتكوين الجملة';
+        }
+
+        function selectWord(card, word, index) {
+            if (card.classList.contains('used')) return;
+
+            card.classList.add('used');
+            selectedWords.push({ word, index, element: card });
+
+            updateSentenceDisplay();
+            checkSentenceComplete();
+        }
+
+        function updateSentenceDisplay() {
+            const displayArea = document.getElementById('sentenceDisplay');
+            displayArea.innerHTML = '';
+
+            if (selectedWords.length === 0) {
+                displayArea.className = 'sentence-display empty';
+                displayArea.textContent = 'اضغط على الكلمات لتكوين الجملة';
+            } else {
+                displayArea.className = 'sentence-display';
+                selectedWords.forEach(item => {
+                    const wordSpan = document.createElement('span');
+                    wordSpan.className = 'built-word';
+                    wordSpan.textContent = item.word;
+                    displayArea.appendChild(wordSpan);
+                });
+            }
+        }
+
+        function checkSentenceComplete() {
+            if (selectedWords.length === shuffledParts.length) {
+                const builtSentence = selectedWords.map(item => item.word).join(' ');
+                const correctSentence = currentLetterData.sentence.parts.join(' ');
+
+                const displayArea = document.getElementById('sentenceDisplay');
+
+                if (builtSentence === correctSentence) {
+                    displayArea.classList.add('correct');
+                    displayArea.innerHTML = '';
+                    
+                    const finalSentence = document.createElement('div');
+                    finalSentence.textContent = `✓ ${currentLetterData.sentence.full}`;
+                    displayArea.appendChild(finalSentence);
+
+                    showToast('ممتاز! الجملة صحيحة! 🎉');
+
+                    setTimeout(() => {
+                        resetSentenceActivity();
+                    }, 2000);
+                } else {
+                    showToast('حاول مرة أخرى! ترتيب الكلمات غير صحيح 💪');
+                    
+                    setTimeout(() => {
+                        resetSentenceActivity();
+                    }, 1500);
+                }
+            }
+        }
+
+        function resetSentenceActivity() {
+            selectedWords.forEach(item => {
+                item.element.classList.remove('used');
+            });
+            selectedWords = [];
+            updateSentenceDisplay();
+        }
+
+        function nextToQuizActivity() {
+            document.getElementById('sentenceActivity').classList.add('hidden');
+            document.getElementById('activityScreen').classList.remove('hidden');
+
+            activityAnswered = false;
+            document.getElementById('currentLetter').textContent = currentLetterData.letter;
+            document.getElementById('pronunciationDisplay').textContent = currentLetterData.pronunciation;
+            document.getElementById('feedbackMessage').textContent = '';
+            document.getElementById('feedbackMessage').className = 'feedback';
+            document.getElementById('nextButton').classList.add('hidden');
+
+            startTime = Date.now();
+            startTimer();
+
+            generateOptions();
+        }
+
+        function startTimer() {
+            let seconds = 0;
+            timerInterval = setInterval(() => {
+                seconds++;
+                document.getElementById('timeDisplay').textContent = seconds;
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function generateOptions() {
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            const correctLetter = currentLetterData.letter;
+            const otherLetters = arabicLetters.filter(l => l.letter !== correctLetter);
+            const shuffled = otherLetters.sort(() => Math.random() - 0.5).slice(0, 3);
+            const options = [...shuffled, currentLetterData].sort(() => Math.random() - 0.5);
+
+            options.forEach(letterObj => {
+                const button = document.createElement('button');
+                button.className = 'option-card';
+                button.textContent = letterObj.letter;
+                button.onclick = () => checkAnswer(letterObj.letter, button);
+                container.appendChild(button);
+            });
+        }
+
+        function checkAnswer(selectedLetter, button) {
+            if (activityAnswered) return;
+            activityAnswered = true;
+
+            const buttons = document.querySelectorAll('.option-card');
+            buttons.forEach(btn => btn.style.pointerEvents = 'none');
+
+            const isCorrect = selectedLetter === currentLetterData.letter;
+
+            if (isCorrect) {
+                button.classList.add('correct');
+                document.getElementById('feedbackMessage').textContent = 'ممتاز! 🌟';
+                document.getElementById('feedbackMessage').className = 'feedback success';
+
+                stopTimer();
+                const timeTaken = Math.floor((Date.now() - startTime) / 1000);
+
+                saveProgress(true, timeTaken);
+                showToast('رائع! 🎉');
+            } else {
+                button.classList.add('wrong');
+                document.getElementById('feedbackMessage').textContent = 'حاول مرة أخرى 💪';
+                document.getElementById('feedbackMessage').className = 'feedback error';
+
+                buttons.forEach(btn => {
+                    if (btn.textContent === currentLetterData.letter) {
+                        btn.classList.add('correct');
+                    }
+                });
+
+                saveProgress(false, 0);
+                showToast('جرب مرة أخرى! 💪');
+            }
+
+            document.getElementById('nextButton').classList.remove('hidden');
+        }
+
+        function saveProgress(isCorrect, timeTaken) {
+            const existingRecord = userData.find(u => u.letter === currentLetterData.letter);
+
+            if (existingRecord) {
+                existingRecord.attempts = (existingRecord.attempts || 0) + 1;
+
+                if (isCorrect) {
+                    existingRecord.completed = true;
+                    existingRecord.stars = Math.min((existingRecord.stars || 0) + 1, 3);
+                    
+                    if (!existingRecord.best_time || timeTaken < existingRecord.best_time) {
+                        existingRecord.best_time = timeTaken;
+                    }
+                }
+
+                existingRecord.last_played = new Date().toISOString();
+            } else {
+                const newRecord = {
+                    letter: currentLetterData.letter,
+                    stars: isCorrect ? 1 : 0,
+                    completed: isCorrect,
+                    attempts: 1,
+                    best_time: isCorrect ? timeTaken : 0,
+                    last_played: new Date().toISOString()
+                };
+
+                userData.push(newRecord);
+            }
+
+            saveUserData();
+        }
+
+        function nextActivity() {
+            const currentIndex = arabicLetters.findIndex(l => l.letter === currentLetterData.letter);
+            if (currentIndex < arabicLetters.length - 1) {
+                startActivity(arabicLetters[currentIndex + 1]);
+            } else {
+                backToGrid();
+                showToast('أحسنت! أكملت جميع الحروف! 🎊');
+            }
+        }
+
+        function backToGrid() {
+            stopTimer();
+            document.getElementById('activityScreen').classList.add('hidden');
+            document.getElementById('listenActivity').classList.add('hidden');
+            document.getElementById('sentenceActivity').classList.add('hidden');
+            document.getElementById('circleActivity').classList.add('hidden');
+            document.getElementById('lettersGrid').classList.remove('hidden');
+        }
+
+        function showToast(message) {
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) {
+                existingToast.remove();
+            }
+
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // تحميل البيانات عند بدء التطبيق
+        loadUserData();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99e33b4b77c397c1',t:'MTc2MzA4ODk0NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
